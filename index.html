@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>EASTCSO — EASTC Students Organisation</title>
+<meta name="description" content="Official web portal of the Eastern Africa Statistical Training Centre Students Organisation (EASTCSO): leadership directory, events, announcements and student services." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ======================================================================
+     PUBLIC SITE  (hidden while admin mode is active)
+     ====================================================================== -->
+<div id="siteView">
+
+  <header class="site-header">
+    <div class="wrap">
+      <a href="#top" class="brand">
+        <span class="brand-mark">Eastc</span>
+        <span class="brand-text">
+          <strong>EASTCSO</strong>
+          <span>Achieving Excellence · 2025/2026</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#leaders">Leadership</a>
+        <a href="#events">Events</a>
+        <a href="#announcements">Announcements</a>
+        <a href="#services">Services</a>
+      </nav>
+
+      <div class="nav-cta">
+        <button type="button" class="btn btn-ghost btn-small" id="adminModeBtn">Admin</button>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ===================== HERO ===================== -->
+    <section class="hero">
+      <svg class="hero-grid-bg" id="heroGridBg" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"></svg>
+      <div class="wrap">
+        <div class="hero-copy">
+          <span class="eyebrow">EASTC Students Organisation</span>
+          <h1 class="reveal">Serving students <span class="accent">through</span> students.</h1>
+          <p class="lede reveal">EASTCSO coordinates leadership, events, announcements and services for every student at the Eastern Africa Statistical Training Centre — one portal, twenty-three elected representatives, zero guesswork.</p>
+          <div class="hero-cta reveal">
+            <a href="#leaders" class="btn btn-primary">Meet the leadership</a>
+            <a href="#announcements" class="btn btn-ghost">Latest announcements</a>
+          </div>
+        </div>
+        <div class="hero-stats reveal" id="heroStats">
+          <div class="stat"><span class="num" data-count="23">0</span><span class="label">Elected leaders</span></div>
+          <div class="stat"><span class="num" data-count="4">0</span><span class="label">Executive branches</span></div>
+          <div class="stat"><span class="num" data-count="9">0</span><span class="label">Ministries</span></div>
+          <div class="stat"><span class="num" data-count="1">0</span><span class="label">Student voice</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ABOUT ===================== -->
+    <section class="section" id="about">
+      <div class="wrap layout-main">
+        <div class="col-primary">
+          <div class="section-head reveal">
+            <span class="eyebrow">Who we are</span>
+            <h2>An organisation built like the discipline we study</h2>
+            <div class="about-body">
+              <p>The EASTC Students Organisation (EASTCSO) represents every student at the Centre, coordinating activities, events, announcements and communication between the student body and the administration. Its structure mirrors a national government — a President, a Prime Minister, a Vice President and a Chief Secretary — each overseeing ministries staffed entirely by students, for students.</p>
+              <p>This portal is the organisation's single source of truth: who to call, what's happening next, and what support is available — kept current by the Ministry for Education and Statistics.</p>
+            </div>
+            <div class="pillars">
+              <div class="pillar"><span class="tag">01 · Represent</span><h4>Student Voice</h4><p>Every ministry channels concerns straight to the Executive Organ.</p></div>
+              <div class="pillar"><span class="tag">02 · Coordinate</span><h4>Campus Life</h4><p>Events, welfare desks and cultural programmes run under one calendar.</p></div>
+              <div class="pillar"><span class="tag">03 · Communicate</span><h4>Open Contact</h4><p>Direct phone lines to every minister — no closed doors.</p></div>
+            </div>
+          </div>
+        </div>
+        <aside class="col-side">
+          <div class="side-card reveal">
+            <h3>Quick links</h3>
+            <ul class="quicklink-list">
+              <li><a href="#leaders">Leadership directory <span class="arrow">→</span></a></li>
+              <li><a href="#events">Upcoming events <span class="arrow">→</span></a></li>
+              <li><a href="#announcements">Announcements <span class="arrow">→</span></a></li>
+              <li><a href="#services">Student services <span class="arrow">→</span></a></li>
+              <li><button type="button" class="linklike" id="quickAdminBtn">Admin dashboard <span class="arrow">→</span></button></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===================== LEADERS ===================== -->
+    <section class="section section-alt" id="leaders">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Leadership directory</span>
+          <h2>The Excutive Organ &amp; ministries</h2>
+          <p>Every elected officer for the 2025/2026 term, grouped exactly as they sit in the organisation's structure.</p>
+        </div>
+        <div id="leadersOutput"><!-- rendered by script.js --></div>
+      </div>
+    </section>
+
+    <!-- ===================== EVENTS + ANNOUNCEMENTS ===================== -->
+    <section class="section" id="events">
+      <div class="wrap layout-main">
+        <div class="col-primary">
+          <div>
+            <div class="section-head reveal">
+              <span class="eyebrow">What's on</span>
+              <h2>Upcoming events</h2>
+            </div>
+            <div id="eventsOutput"><!-- rendered by script.js --></div>
+          </div>
+
+          <div id="announcements">
+            <div class="section-head reveal">
+              <span class="eyebrow">Notice board</span>
+              <h2>Announcements</h2>
+            </div>
+            <div id="announcementsOutput"><!-- rendered by script.js --></div>
+          </div>
+        </div>
+
+        <aside class="col-side" id="services">
+          <div class="side-card reveal">
+            <h3>Student services</h3>
+            <ul class="services-list" id="servicesOutput"><!-- rendered by script.js --></ul>
+          </div>
+          <div class="side-card reveal">
+            <h3>Reach the Executive Organ</h3>
+            <ul class="quicklink-list" id="execQuickOutput"><!-- rendered by script.js --></ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <h5>EASTCSO</h5>
+          <p>Eastern Africa Statistical Training Centre Students Organisation — coordinating student life for the 2025/2026 term.</p>
+        </div>
+        <div>
+          <h5>Navigate</h5>
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#leaders">Leadership</a></li>
+            <li><a href="#events">Events</a></li>
+            <li><a href="#services">Services</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>Manage</h5>
+          <ul>
+            <li><button type="button" class="linklike" id="footerAdminBtn">Admin dashboard</button></li>
+            <li><a href="#top">Back to top</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 EASTCSO. All rights reserved.</span>
+        <span class="motto">"Serving students through Students"</span>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ======================================================================
+     ADMIN MODE  (hidden until the password is accepted)
+     ====================================================================== -->
+<div class="admin-shell" id="adminView" hidden>
+  <aside class="admin-sidebar">
+    <span class="brand">
+      <span class="brand-mark">EA</span>
+      <span class="brand-text"><strong>EASTCSO</strong><span>Admin mode</span></span>
+    </span>
+    <nav class="admin-nav" id="adminNav">
+      <button data-panel="leaders" class="active">Leadership <span class="count" id="countLeaders">0</span></button>
+      <button data-panel="events">Events <span class="count" id="countEvents">0</span></button>
+      <button data-panel="announcements">Announcements <span class="count" id="countAnnouncements">0</span></button>
+      <button data-panel="services">Services <span class="count" id="countServices">0</span></button>
+    </nav>
+    <button type="button" class="view-site" id="viewSiteBtn">↗ View public site</button>
+    <button type="button" class="btn btn-ghost btn-small logout-btn" id="logoutBtn" style="border-color: rgba(246,243,236,.3); color:#fff;">Sign out</button>
+  </aside>
+
+  <main class="admin-main">
+    <!-- ---------- Leaders panel ---------- -->
+    <section class="admin-panel active" id="panel-leaders">
+      <div class="admin-topbar">
+        <div>
+          <h1>Leadership directory</h1>
+          <p>Create, edit or remove members of the Executive Organ and its ministries.</p>
+        </div>
+        <div class="admin-actions">
+          <button class="btn btn-ghost btn-small" id="resetBtn">Reset to defaults</button>
+          <button class="btn btn-signal btn-small" id="addLeaderBtn">+ Add leader</button>
+        </div>
+      </div>
+      <div class="table-card">
+        <table class="admin-table">
+          <thead><tr><th>Name</th><th>Position</th><th>Branch / Ministry</th><th>Phone</th><th></th></tr></thead>
+          <tbody id="leadersTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ---------- Events panel ---------- -->
+    <section class="admin-panel" id="panel-events">
+      <div class="admin-topbar">
+        <div><h1>Events</h1><p>Keep the student calendar current.</p></div>
+        <div class="admin-actions"><button class="btn btn-signal btn-small" id="addEventBtn">+ Add event</button></div>
+      </div>
+      <div class="table-card">
+        <table class="admin-table">
+          <thead><tr><th>Date</th><th>Title</th><th>Location</th><th>Description</th><th></th></tr></thead>
+          <tbody id="eventsTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ---------- Announcements panel ---------- -->
+    <section class="admin-panel" id="panel-announcements">
+      <div class="admin-topbar">
+        <div><h1>Announcements</h1><p>Post notices to the homepage notice board.</p></div>
+        <div class="admin-actions"><button class="btn btn-signal btn-small" id="addAnnouncementBtn">+ Add announcement</button></div>
+      </div>
+      <div class="table-card">
+        <table class="admin-table">
+          <thead><tr><th>Date</th><th>Title</th><th>Body</th><th></th></tr></thead>
+          <tbody id="announcementsTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ---------- Services panel ---------- -->
+    <section class="admin-panel" id="panel-services">
+      <div class="admin-topbar">
+        <div><h1>Student services</h1><p>Edit the services listed in the site sidebar.</p></div>
+        <div class="admin-actions"><button class="btn btn-signal btn-small" id="addServiceBtn">+ Add service</button></div>
+      </div>
+      <div class="table-card">
+        <table class="admin-table">
+          <thead><tr><th>Title</th><th>Description</th><th></th></tr></thead>
+          <tbody id="servicesTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- ===================== MODAL: admin password gate ===================== -->
+<div class="modal-overlay" id="loginModalOverlay">
+  <div class="login-card" id="loginCard">
+    <span class="brand-mark">EA</span>
+    <h1>Enter admin mode</h1>
+    <p class="sub">Enter the admin password to create, edit or delete content on this portal.</p>
+    <div class="login-error" id="loginError">That password isn't right. Try again.</div>
+    <form id="loginForm" novalidate>
+      <div class="field">
+        <label for="adminPassword">Admin password</label>
+        <input type="password" id="adminPassword" name="adminPassword" autocomplete="current-password" required />
+      </div>
+      <button type="submit" class="btn btn-signal">Sign in</button>
+    </form>
+    <button type="button" class="btn btn-ghost btn-small" id="loginCancelBtn" style="width:100%; margin-top:.6rem;">Cancel</button>
+    <p class="login-hint">Access is local to this browser. No password is ever sent over the network.</p>
+  </div>
+</div>
+
+<!-- ===================== MODAL: add/edit form ===================== -->
+<div class="modal-overlay" id="formModal">
+  <div class="modal-box">
+    <h3 id="formModalTitle">Add item</h3>
+    <form id="entityForm"></form>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-ghost btn-small" id="formCancelBtn">Cancel</button>
+      <button type="submit" form="entityForm" class="btn btn-signal btn-small" id="formSaveBtn">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== MODAL: delete confirm ===================== -->
+<div class="modal-overlay" id="deleteModal">
+  <div class="modal-box danger-box">
+    <h3>Delete this entry?</h3>
+    <p id="deleteModalText" style="color:var(--slate); font-size:.9rem;">This can't be undone.</p>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-ghost btn-small" id="deleteCancelBtn">Cancel</button>
+      <button type="button" class="btn btn-danger btn-small" id="deleteConfirmBtn">Delete</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-stack" id="toastStack"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>
